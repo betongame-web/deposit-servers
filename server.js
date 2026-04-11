@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
+const path = require("path");
 
 const depositRoutes = require("./routes/deposits");
 
@@ -11,9 +12,10 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/", (_req, res) => {
-  res.send("Deposit server is running");
+  res.sendFile(path.join(__dirname, "public", "deposits.html"));
 });
 
 app.use("/api/deposits", depositRoutes);
